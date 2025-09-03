@@ -1,0 +1,55 @@
+{
+  "name": "siameses-node",
+  "version": "1.0.0",
+  "description": "A Knowledge Assistant",
+  "main": "index.js",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsup src --out-dir build",
+    "start": "node build/server.js",
+    "prepare": "husky",
+    "lint": "eslint",
+    "format": "prettier --write .",
+    "test": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "test:run": "vitest run",
+    "migrate:dev": "prisma migrate dev"
+  },
+  "keywords": [],
+  "author": "Gabriel Mascarenhas",
+  "license": "ISC",
+  "packageManager": "pnpm@10.10.0",
+  "devDependencies": {
+    "@commitlint/cli": "19.8.0",
+    "@commitlint/config-conventional": "19.8.0",
+    "@eslint/js": "9.26.0",
+    "@types/node": "22.15.3",
+    "eslint": "9.26.0",
+    "eslint-config-prettier": "10.1.2",
+    "globals": "16.0.0",
+    "husky": "9.1.7",
+    "lint-staged": "15.5.1",
+    "prettier": "3.5.3",
+    "prisma": "6.7.0",
+    "tsup": "8.4.0",
+    "tsx": "4.19.4",
+    "typescript": "5.8.3",
+    "typescript-eslint": "8.31.1",
+    "vitest": "3.1.2"
+  },
+  "lint-staged": {
+    "*.{js,ts,jsx,tsx}": [
+      "prettier --write",
+      "eslint --fix"
+    ]
+  },
+  "prisma": {
+    "schema": "./prisma"
+  },
+  "dependencies": {
+    "@prisma/client": "6.7.0",
+    "dotenv": "16.5.0",
+    "fastify": "5.3.2",
+    "zod": "3.24.4"
+  }
+}
